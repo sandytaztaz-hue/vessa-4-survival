@@ -1,50 +1,54 @@
-// Vessa-4 — input: keyboard state, mouse position and clicks,
-// mapped to canvas coordinates. One small module, no game logic.
+// Input: keyboard and mouse. WASD/arrows move Ryn, click harvests the nearest
+// node or strikes the nearest stalker, 1-3 pick a tool, E toggles the
+// fabricator, Q eats a ration, P pauses, M mutes, S saves to one of 3 slots.
 
-export function makeInput(canvas) {
+export function attachInput(canvas, state, actions) {
   const keys = new Set();
-  const mouse = { x: 0, y: 0, clicked: false, clickX: 0, clickY: 0, down: false };
-  const pressed = new Set();
-
-  function toCanvas(e) {
-    const r = canvas.getBoundingClientRect();
-    return { x: (e.clientX - r.left) * (canvas.width / r.width), y: (e.clientY - r.top) * (canvas.height / r.height) };
-  }
-
-  function onKeyDown(e) {
-    const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
-    if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].includes(e.key)) e.preventDefault();
-    if (!keys.has(k)) pressed.add(k);
-    keys.add(k);
-  }
-  function onKeyUp(e) {
-    keys.delete(e.key.length === 1 ? e.key.toLowerCase() : e.key);
-  }
-  function onMove(e) { const p = toCanvas(e); mouse.x = p.x; mouse.y = p.y; }
-  function onDown(e) {
-    const p = toCanvas(e);
-    mouse.x = p.x; mouse.y = p.y; mouse.down = true;
-    mouse.clicked = true; mouse.clickX = p.x; mouse.clickY = p.y;
-  }
-  function onUp() { mouse.down = false; }
-
-  window.addEventListener('keydown', onKeyDown);
-  window.addEventListener('keyup', onKeyUp);
-  canvas.addEventListener('mousemove', onMove);
-  canvas.addEventListener('mousedown', onDown);
-  window.addEventListener('mouseup', onUp);
-
-  return {
-    keys, mouse, pressed,
-    wasPressed(k) { return pressed.has(k); },
-    endFrame() { pressed.clear(); mouse.clicked = false; },
-    axis() {
-      let x = 0, y = 0;
-      if (keys.has('a') || keys.has('ArrowLeft')) x -= 1;
-      if (keys.has('d') || keys.has('ArrowRight')) x += 1;
-      if (keys.has('w') || keys.has('ArrowUp')) y -= 1;
-      if (keys.has('s') || keys.has('ArrowDown')) y += 1;
-      return { x, y };
-    },
+  const keyMap = {
+    KeyW: 'up', ArrowUp: 'up', KeyS: 'down', ArrowDown: 'down',
+    KeyA: 'left', ArrowLeft: 'left', KeyD: 'right', ArrowDown: 'down',
   };
+  // Note: KeyS is both "move down" and "save" — save uses Shift+S instead.
+  window.addEventListener('keydown', (e) => {
+    if (e.repeat) return;
+    const k = e.code;
+    if (keyMap[k]) { keys.add(keyMap[k]); e.preventDefault(); }
+    if (k === 'Digit1') actions.selectTool(1);
+    if (k === 'Digit2') actions.selectTool(2);
+    if (k === 'Digit3') actions.selectTool(3);
+    if (k === 'KeyE') actions.toggleFabricator();
+    if (k === 'KeyQ') actions.useRation();
+    if (k === 'KeyP') actions.togglePause();
+    if (k === 'KeyM') actions.toggleMute();
+    if (k === 'Enter') actions.start();
+    if (k === 'KeyR') actions.restart();
+    if (k === 'ShiftLeft' || k === 'ShiftRight') keys.add('shift');
+    if (k === 'KeyS' && e.shiftKey) actions.save();
+    if (k === 'Digit4') actions.useHotbar(4);
+    if (k === 'Digit5') actions.useHotbar(5);
+    if (k === 'Digit6') actions.useHotbar(6);
+    if (k === 'Digit7') actions.useHotbar(7);
+    if (k === 'Digit8') actions.useHotbar(8);
+  });
+  window.addEventListener('keyup', (e) => {
+    keys.delete(keyMap[e.code]);
+    if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') keys.delete('shift');
+  });
+  canvas.addEventListener('click', (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const x = (e.clientX - rect.left) * (canvas.width / rect.width);
+    const y = (e.clientY - rect.top) * (canvas.height / rect.height);
+    actions.clickAt(x, y);
+  });
+  return keys;
+}
+
+export function moveVector(keys) {
+  let dx = 0, dy = 0;
+  if (keys.has('left')) dx -= 1;
+  if (keys.has('right')) dx += 1;
+  if (keys.has('up')) dy -= 1;
+  if (keys.has('down')) dy += 1;
+  if (dx !== 0 && dy !== 0) { dx *= 0.7071; dy *= 0.7071; }
+  return { dx, dy };
 }
