@@ -1,0 +1,57 @@
+{
+  "title": "VESSA-4 — Rustmoon Salvage",
+  "competition": "best-survival-game-20261130-2200",
+  "description": "Survival game on the rust-red moon world VESSA-4 (orbit Sector 07). Salvage scout Ryn crash-lands, harvests Rust, Plate and Glow, crafts in the Field Fabricator, builds a base, and survives the Rustmoon Hunt: dust stalkers at night and the boss RUST COLOSSUS (175/175).",
+  "hero": "Ryn, salvage scout in a weathered armoured suit",
+  "resources": [
+    "RUST",
+    "PLATE",
+    "GLOW"
+  ],
+  "tools": [
+    "Rust Cutter — extracts Rust, Plate & Glow; cuts nearby stalkers",
+    "Coil Lance — fires high-velocity plasma bolts, costs 7 Energy",
+    "Aegis Field — projects a kinetic barrier absorbing 80% damage"
+  ],
+  "recipes": [
+    "Rust-Gel Ration — 2 GLOW + 1 RUST — +42 Hunger, +22 HP",
+    "Thermal Rust-Stew — 3 GLOW + 1 RUST — +65 Hunger, +45 Thermal",
+    "Hull Patch + Fuel — 2 PLATE + 1 RUST — repairs and refuels base",
+    "Plate Wall x2 — 3 PLATE — blocks and fortifies base",
+    "Ember Beacon — 2 RUST + 2 PLATE — warmth, slows stalkers"
+  ],
+  "enemies": [
+    "Dustjaw",
+    "Silent Mara",
+    "Redpaw",
+    "Ash"
+  ],
+  "boss": "RUST COLOSSUS — 175/175",
+  "base": [
+    "shelter",
+    "plate walls",
+    "field fabricator",
+    "shock traps",
+    "pulse turrets",
+    "ember beacons",
+    "storage crates",
+    "ore piles",
+    "landing pad",
+    "beacon array"
+  ],
+  "controls": {
+    "move": "WASD / arrow keys",
+    "harvest_attack": "mouse click",
+    "tools": "1 Rust Cutter, 2 Coil Lance, 3 Aegis Field",
+    "fabricator": "E toggle, F craft selected recipe",
+    "audio": "M toggle"
+  },
+  "screenshots": [
+    "1-day.jpg — Day 1 safe harvest, Ryn mid-swing with the cutter",
+    "2-night.jpg — Night 1 Rustmoon Hunt, Ryn firing the Coil Lance, boss breaching",
+    "3-storm.jpg — Night 1 Ion Storm, Ryn bracing with the Aegis Field",
+    "4-final.jpg — Dusk dense overview, Ryn kneeling to activate the Ember Beacon"
+  ],
+  "shots": 4,
+  "render": "canvas 2D, 1280x720, all art drawn by game/src/main.js, no external assets"
+}
