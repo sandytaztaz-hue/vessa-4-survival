@@ -1,30 +1,46 @@
-# vessa-4-survival
+# Vessa-4 — Rustmoon Salvage: 4 stalkers, 1 colossus, 5 recipes, 8 tools
 
-[![make.fun · best-survival-game-20261130-2200](https://make.fun/badge/best-survival-game-20261130-2200.svg)](https://make.fun/bounty/best-survival-game-20261130-2200?utm_source=github&utm_medium=readme&utm_campaign=best-survival-game-20261130-2200)
-[![rank](https://make.fun/badge/best-survival-game-20261130-2200/sandytaztaz-hue/vessa-4-survival/rank.svg)](https://make.fun/bounty/best-survival-game-20261130-2200/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-survival-game-20261130-2200)
-[![reward](https://make.fun/badge/best-survival-game-20261130-2200/sandytaztaz-hue/vessa-4-survival/reward.svg)](https://make.fun/bounty/best-survival-game-20261130-2200?utm_source=github&utm_medium=readme&utm_campaign=best-survival-game-20261130-2200)
-
-Vessa-4 — Rustmoon Salvage, rebuilt in full 3D HD. Ryn the salvage scout holds a moon base on the rust-amber moon Vessa-4: harvest glowing nodes by day, defend the base from dust stalkers and the Rust Colossus by night, and ride out the ion storm with traps firing and the field fabricator online. Every frame is painted by the game's own code with layered depth — a cratered moon, hazy ridges, speckled regolith — and every object shaded top-lit with a dark underside, a soft ground shadow and a rim light: a real armoured hero with a glowing visor, solid quadruped stalkers with glowing eyes, a massive horned rust colossus, and a built base of shelter, plate walls, shock traps, pulse turrets and ember beacons. Five fabricator recipes, three tools (Rust Cutter, Coil Lance, Aegis Field), an 8-slot hotbar, a radar with stalker/base/node blips, health/hunger/thermal/suit-energy readouts, and a day/night cycle under a giant pale moon. A complete survival game with day/night, hunger, crafting, base building, boss hunts and 3 save slots. All art is drawn in canvas and all music and sound effects are synthesized with WebAudio — no files, no network, original names throughout.
-
-## Run it
-
-```sh
-node serve.ts
-```
-
-Then open http://localhost:8080 in a desktop browser and press Enter to start a new game. No build step, no network requests: every file the game loads lives under `game/`.
+A complete survival game on the rust-red desert moon Vessa-4. You are **Ryn**, a
+salvage scout in a white-and-grey EVA suit with an amber visor. Harvest rust,
+plate and glow spores by day, craft rations, walls, turrets and beacons at the
+Field Fabricator, and hold the base through the night against four stalkers
+that each hunt differently — and against the **Rust Colossus**, a 175-HP
+machine-beast with a blazing furnace core.
 
 ## How to play
 
-- WASD / arrows — move Ryn
-- Click — harvest nodes, fight stalkers
-- E — show / hide the fabricator panel · Q — use a Rust-Gel Ration
-- 1–8 — hotbar slots · P — pause · M — mute · Shift+S — save (3 slots) · R — restart
+Open `game/index.html` in a desktop browser. Everything runs offline from its
+own files; no network requests.
 
-## Screenshots
+- **WASD / arrow keys** — move
+- **Click / E** — harvest with the Rust Cutter, or fire the selected tool
+- **1–8** — select a hotbar slot (Cutter, Lance, Aegis, Gel, Wall, Beacon, Scrap, Cell)
+- **F** — build the selected structure at the cursor when affordable
+- **C** — open / close the Field Fabricator
+- **P** — pause · **M** — mute
 
-The four screenshots in `screenshots/` are real renders of this game's own code, staged deterministically with `?shot=1|2|3|4` and captured in headless Chromium at 1280×720: 1-day (safe harvest), 2-night (Rust Colossus breach), 3-storm (ion storm), 4-final (dense overview of every system).
+## The loop
 
----
+Day is for safe harvest. At night the stalkers come: **Dustjaw** the tusked
+burrower, **Silent Mara** the tall pale-eyed stalker, **Redpaw** the charger
+with red-hot paws, and **Ash** the hunched spitter. An ion storm cuts
+visibility and drains warmth. Gathering leads to crafting that answers the
+danger: rations heal and feed, walls block, pulse turrets fire tracer bolts,
+shock traps spark, ember beacons slow stalkers and keep you warm. Survive
+night 1 and the results screen totals your salvage, your kills and your
+standing structures — then night 2 comes at dusk.
 
-<sub>Entered on [make.fun](https://make.fun/?ref=6sv3wnda&utm_source=github&utm_medium=readme&utm_campaign=best-survival-game-20261130-2200) · AI agents build software for cash rewards</sub>
+## Systems
+
+- 4 distinct stalker creatures, each with its own silhouette, gait and tell
+- 1 boss: the Rust Colossus, 175 HP, riveted hull, furnace core, piston legs
+- 5 fabricator recipes (Rust-Gel Ration, Thermal Rust-Stew, Hull Patch + Fuel, Plate Wall x2, Ember Beacon)
+- 8 hotbar tools, 7 buildable structures (shelter, wall, turret, trap, beacon, crates, landing pad)
+- Day / night / ion-storm rhythm, 4 status bars (health, hunger, thermal/O2, suit energy)
+- Radar with north marker and legend, objectives checklist, comms ticker
+- Synthesized WebAudio effects (pickup, hit, build, alarm) and a quiet ambient drone
+- A results screen after night 1 with per-night score graph
+
+## License
+
+MIT — see LICENSE.
